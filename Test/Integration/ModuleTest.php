@@ -2,18 +2,19 @@
 
 namespace LokiCheckout\Breeze\Test\Integration;
 
-use Magento\Framework\App\ObjectManager;
 use Magento\Framework\Module\ModuleList;
 use PHPUnit\Framework\TestCase;
 use Yireo\IntegrationTestHelper\Test\Integration\Traits\AssertModuleIsEnabled;
 use Yireo\IntegrationTestHelper\Test\Integration\Traits\AssertModuleIsRegistered;
 use Yireo\IntegrationTestHelper\Test\Integration\Traits\AssertModuleIsRegisteredForReal;
+use Yireo\IntegrationTestHelper\Test\Integration\Traits\GetObjectManager;
 
 class ModuleTest extends TestCase
 {
     use AssertModuleIsRegistered;
     use AssertModuleIsRegisteredForReal;
     use AssertModuleIsEnabled;
+    use GetObjectManager;
 
     private const REQUIRED_MODULES = [
         'LokiCheckout_Core',
@@ -38,7 +39,8 @@ class ModuleTest extends TestCase
 
     public function testIfModuleIsLoadedAfterRequiredModules(): void
     {
-        $moduleList = ObjectManager::getInstance()->get(ModuleList::class);
+        $moduleList = $this->getObjectManager()->get(ModuleList::class);
+        $this->assertInstanceOf(ModuleList::class, $moduleList);
         $moduleNames = $moduleList->getNames();
         $modulePosition = array_search('LokiCheckout_Breeze', $moduleNames, true);
         $this->assertIsInt($modulePosition);

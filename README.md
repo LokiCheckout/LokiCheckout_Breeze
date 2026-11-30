@@ -12,7 +12,7 @@
 <!-- badges.specs.end -->
 
 
-**This Magento 2 module is an add-on package to the LokiCheckout. As of yet, you do not use this module when using a Breeze theme. Just install the `LokiCheckout_Luma` package and it works.**
+**This Magento 2 module is an add-on package to the LokiCheckout. As of yet, you do not need this module when using a Breeze theme. Just install the `LokiCheckout_Luma` package and it works.**
 
 ## Installation
 Install this package via composer:

@@ -1,11 +1,11 @@
 import {Field, ShippingMethod, PaymentMethod, PlaceOrderButton, SuccessPage} from '@loki-checkout/checkout-objects';
 import {setupCheckout} from '@loki/setup-checkout';
 import {test, expect} from '@loki/test';
-import moduleConfig, {themes, withTheme} from './config/config';
+import moduleConfig, {Theme, withTheme} from '../config/config';
 
-test.describe('Breeze module test', () => {
-    for (const theme of themes) {
-        test(`should render the checkout without errors (${theme.name})`, async ({page, context}) => {
+export const defineBreezeTests = (theme: Theme) => {
+    test.describe(`Breeze module test (${theme.name})`, () => {
+        test('should render the checkout without errors', async ({page, context}) => {
             const pageErrors: string[] = [];
             page.on('pageerror', error => pageErrors.push(error.message));
 
@@ -21,7 +21,7 @@ test.describe('Breeze module test', () => {
             expect(pageErrors).toEqual([]);
         });
 
-        test(`should allow me to checkout completely (${theme.name})`, async ({page, context}) => {
+        test('should allow me to checkout completely', async ({page, context}) => {
             await setupCheckout(page, context, withTheme(moduleConfig, theme));
 
             const fields = {
@@ -47,5 +47,5 @@ test.describe('Breeze module test', () => {
 
             await new SuccessPage(page).expectToBeLoaded();
         });
-    }
-});
+    });
+};

@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.6] - 03 December 2026
+### Changed
+- Clarified that Breeze themes need only `LokiCheckout_Luma`; installing `LokiCheckout_Breeze` is optional.
+- Declared the Composer development dependencies needed to run the module’s tests.
+
+### Fixed
+- Removed PHP 8.1 from the module’s compatibility metadata. The Composer minimum was already PHP 8.2.
+
 ## [1.0.5] - 06 November 2026
 ### Removed
 - Remove PHP 8.1 support, add PHP 8.5 support

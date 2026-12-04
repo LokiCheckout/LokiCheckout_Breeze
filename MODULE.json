@@ -40,7 +40,11 @@
     ],
     "components": [],
     "config": [],
-    "tests": [],
+    "tests": {
+        "unit": 0,
+        "integration": 5,
+        "functional": 0
+    },
     "module_name": "LokiCheckout_Breeze",
     "composer_name": "loki-checkout/magento2-breeze",
     "sequence": [
